@@ -11,8 +11,6 @@ permissions:
 jobs:
   telemetry:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v5
 
@@ -37,7 +35,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la assets || true
           git add -A
-          git diff --staged --quiet || git commit -m "chore(telemetry): update profile metrics"
-          git pull --rebase origin main
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(telemetry): update profile metrics"
+            git push origin HEAD:main
+          else
+            echo "Keine neuen oder geänderten Telemetry-Dateien gefunden."
+          fi
