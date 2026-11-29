@@ -11,8 +11,10 @@ permissions:
 jobs:
   telemetry:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Generate GitHub Stats SVG
         uses: lowlighter/metrics@latest
@@ -20,9 +22,7 @@ jobs:
           filename: assets/github-stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           user: jokers-secret
-          template: terminal
-          base: header, activity, community, repositories
-          config_timezone: Europe/Berlin
+          base: header, activity, repositories
 
       - name: Generate Top Languages SVG
         uses: lowlighter/metrics@latest
@@ -30,16 +30,14 @@ jobs:
           filename: assets/github-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           user: jokers-secret
-          template: terminal
           base: ""
           plugin_languages: yes
-          plugin_languages_limit: 6
-          plugin_languages_sections: most-used
 
       - name: Commit updated telemetry
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-stats.svg assets/github-langs.svg
+          git add -A
           git diff --staged --quiet || git commit -m "chore(telemetry): update profile metrics"
+          git pull --rebase origin main
           git push
