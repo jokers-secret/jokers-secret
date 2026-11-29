@@ -10,10 +10,11 @@
 
 <br>
 
-[![GitHub](https://img.shields.io/badge/GitHub-jokers--secret-111111?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jokers-secret)
+[![GitHub](https://img.shields.io/badge/GitHub-jokers--secret-111111?style=for-the-badge&logo=github&logoColor=39ff14)](https://github.com/jokers-secret)
 [![Godot](https://img.shields.io/badge/Godot-4-111111?style=for-the-badge&logo=godotengine&logoColor=478CBF)](https://godotengine.org/)
 [![C%23](https://img.shields.io/badge/C%23-111111?style=for-the-badge&logo=csharp&logoColor=39ff14)](https://dotnet.microsoft.com/languages/csharp)
 [![TypeScript](https://img.shields.io/badge/TypeScript-111111?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Tauri](https://img.shields.io/badge/Tauri-2-111111?style=for-the-badge&logo=tauri&logoColor=FFC131)](https://v2.tauri.app/)
 
 </div>
 
@@ -24,28 +25,22 @@
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
 │                                                                      │
-│   IDENTITY        DaRealJoker                                       │
-│   HANDLE          jokers-secret                                    │
-│   LOCATION        Germany 🇩🇪                                      │
-│   STATUS          ONLINE                                            │
+│   IDENTITY        DaRealJoker                                        │
+│   HANDLE          @jokers-secret                                     │
+│   LOCATION        Germany 🇩🇪                                         │
+│   STATUS          [ ONLINE ]                                         │
 │                                                                      │
-│   ROLE            Developer / Creator                               │
-│   SPECIALTY       Turning "wouldn't it be cool if..." into code    │
+│   ROLE            Developer / Creator                                │
+│   SPECIALTY       Turning "wouldn't it be cool if..." into code      │
 │                                                                      │
-│   CURRENT MODE    BUILD ████████████████████████████░ 97%           │
+│   CURRENT MODE    BUILD  ███████████████████████████░  97%           │
 │                                                                      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-I like building things that **feel like something**.
+I like building things that **feel like something** — games, tools, interfaces, and weird ideas that somehow turn into actual software.
 
-Games. Tools. Interfaces. Weird ideas that somehow turn into actual software.
-
-Sometimes the goal is useful.
-
-Sometimes the goal is cool.
-
-Sometimes the goal is simply:
+Sometimes the goal is useful. Sometimes the goal is cool. Most of the time, it starts with:
 
 > **"I wonder if I can make this work."**
 
@@ -54,18 +49,14 @@ Sometimes the goal is simply:
 ## `02 // ACTIVE PROJECTS`
 
 ### 🌑 HOLLOWBLOOM
-
 > **Dark Fantasy • Action RPG • Industrial Horror**
 
-A dark world where ruined industry, strange energy and dangerous creatures collide.
-
-**Engine:** Godot 4  
-**Language:** C#  
-**Direction:** Dark Fantasy / Industrial / Hand-crafted visuals
+A dark world where ruined industry, strange energy, and dangerous creatures collide.  
+**Stack:** `Godot 4` • `C#` • `Hand-crafted Visuals`
 
 ```text
 WORLD          ████████████████░░░░  80%
-COMBAT         █████████████░░░░░░  65%
+COMBAT         █████████████░░░░░░░  65%
 SYSTEMS        ████████████░░░░░░░░  60%
 ART            ██████████░░░░░░░░░░  50%
 POLISH         █████░░░░░░░░░░░░░░░  25%
@@ -74,27 +65,13 @@ POLISH         █████░░░░░░░░░░░░░░░  25%
 ---
 
 ### ⚙️ PARTSPILOT
+> **Cars • Parts • Data • One Place**
 
-> **Cars • Parts • Data • One place**
-
-A desktop application focused on making vehicle-part research less painful.
-
-**Stack:** Tauri 2 + TypeScript
+A desktop application focused on making vehicle-part research and compatibility checks painless.  
+**Stack:** `Tauri 2` • `TypeScript` • `Rust`
 
 ```text
-VEHICLE
-   │
-   ▼
-PART SELECTION
-   │
-   ▼
-COMPATIBILITY
-   │
-   ▼
-🔧 PARTS
-   │
-   ▼
-🛒 SHOP
+[ VEHICLE ] ──▶ [ PART SELECTION ] ──▶ [ COMPATIBILITY ] ──▶ [ 🔧 PARTS ] ──▶ [ 🛒 SHOP ]
 ```
 
 ---
@@ -103,80 +80,43 @@ COMPATIBILITY
 
 <div align="center">
 
-| DOMAIN | TECHNOLOGY |
-|:--|:--|
-| 🎮 Game Dev | **Godot 4** |
-| 🧠 Programming | **C#** |
-| ⚡ Web / Apps | **TypeScript** |
-| 🖥️ Desktop | **Tauri 2** |
-| 🔧 Version Control | **Git / GitHub** |
-| 🎨 Creative | **Vector / UI / Game Assets** |
+| DOMAIN | CORE STACK | FOCUS |
+|:---|:---|:---|
+| 🎮 **Game Dev** | ![Godot](https://img.shields.io/badge/Godot_4-0d1117?style=flat-square&logo=godotengine&logoColor=478CBF) ![C#](https://img.shields.io/badge/C%23-0d1117?style=flat-square&logo=csharp&logoColor=39ff14) | Gameplay Systems, Shaders, State Machines |
+| 🖥️ **Desktop & Apps** | ![Tauri](https://img.shields.io/badge/Tauri_2-0d1117?style=flat-square&logo=tauri&logoColor=FFC131) ![TypeScript](https://img.shields.io/badge/TypeScript-0d1117?style=flat-square&logo=typescript&logoColor=3178C6) | Fast Native UIs, Data Parsing, Tooling |
+| 🌐 **Web & Scripting** | ![JavaScript](https://img.shields.io/badge/JavaScript-0d1117?style=flat-square&logo=javascript&logoColor=F7DF1E) | Automation, Prototypes, APIs |
+| 🎨 **Workflow & Art** | ![Git](https://img.shields.io/badge/Git_/_GitHub-0d1117?style=flat-square&logo=git&logoColor=F05032) | Vector Graphics, UI/UX, Game Assets |
 
 </div>
-
-### Languages & Tools
-
-![C#](https://img.shields.io/badge/C%23-0d1117?style=for-the-badge&logo=csharp&logoColor=39ff14)
-![TypeScript](https://img.shields.io/badge/TypeScript-0d1117?style=for-the-badge&logo=typescript&logoColor=3178C6)
-![JavaScript](https://img.shields.io/badge/JavaScript-0d1117?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![Godot](https://img.shields.io/badge/Godot-0d1117?style=for-the-badge&logo=godotengine&logoColor=478CBF)
-![Tauri](https://img.shields.io/badge/Tauri-0d1117?style=for-the-badge&logo=tauri&logoColor=FFC131)
-![Git](https://img.shields.io/badge/Git-0d1117?style=for-the-badge&logo=git&logoColor=F05032)
 
 ---
 
 ## `04 // DEVELOPMENT PROTOCOL`
 
 ```text
-                         ┌───────────────┐
-                         │   HAVE IDEA   │
-                         └───────┬───────┘
-                                 │
-                                 ▼
-                       ┌─────────────────┐
-                       │ "CAN I BUILD IT?"│
-                       └────────┬────────┘
-                                │
-                               YES
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │    BUILD IT     │
-                       └────────┬────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │    BREAK IT     │
-                       └────────┬────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │     FIX IT      │
-                       └────────┬────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │   MAKE IT COOL  │
-                       └────────┬────────┘
-                                │
-                                ▼
-                         🚀 SHIP IT
+  ┌───────────┐     ┌──────────────────┐     ┌──────────┐     ┌──────────┐
+  │ HAVE IDEA │ ──▶ │ "CAN I BUILD IT?"│ ──▶ │ BUILD IT │ ──▶ │ BREAK IT │
+  └───────────┘     └──────────────────┘     └──────────┘     └────┬─────┘
+                                                                   │
+  ┌───────────┐     ┌──────────────────┐     ┌──────────┐          │
+  │ 🚀 SHIP IT│ ◀── │   MAKE IT COOL   │ ◀── │  FIX IT  │ ◀────────┘
+  └───────────┘     └──────────────────┘     └──────────┘
 ```
 
 ---
 
-## `05 // CURRENT STATUS`
+## `05 // SYSTEM DIAGNOSTICS`
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│ SYSTEM STATUS                                                       │
+│ SYSTEM STATUS                                                        │
 ├──────────────────────────────────────────────────────────────────────┤
 │                                                                      │
-│  🟢 DEVELOPMENT        ACTIVE                                       │
-│  🟢 HOLLOWBLOOM        IN PROGRESS                                  │
-│  🟢 PARTSPILOT         IN PROGRESS                                  │
-│  🟢 IDEAS              TOO MANY                                     │
-│  🔴 SLEEP              NOT FOUND                                    │
+│   🟢 DEVELOPMENT        ACTIVE                                       │
+│   🟢 HOLLOWBLOOM        IN PROGRESS                                  │
+│   🟢 PARTSPILOT         IN PROGRESS                                  │
+│   🟡 IDEAS              BUFFER OVERFLOW (TOO MANY)                   │
+│   🔴 SLEEP              404 NOT FOUND                                │
 │                                                                      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -187,9 +127,12 @@ COMPATIBILITY
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=jokers-secret&show_icons=true&hide_border=true&bg_color=0d1117&title_color=39ff14&icon_color=39ff14&text_color=e8eef5&ring_color=39ff14" height="165"/>
+<img src="./assets/github-stats.svg" alt="GitHub Stats" height="175"/>
+<img src="./assets/github-langs.svg" alt="Top Languages" height="175"/>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=jokers-secret&layout=compact&hide_border=true&bg_color=0d1117&title_color=39ff14&text_color=e8eef5" height="165"/>
+<br>
+
+<img src="https://streak-stats.demolab.com?user=jokers-secret&theme=dark&hide_border=true&background=0D1117&ring=39FF14&fire=39FF14&currStreakLabel=39FF14&sideLabels=E8EEF5&currStreakNum=E8EEF5&sideNums=E8EEF5&dates=8B949E" alt="GitHub Streak"/>
 
 </div>
 
@@ -205,16 +148,15 @@ COMPATIBILITY
 <br>
 
 ```text
-> curiosity.exe
-> imagination.exe
-> questionable_decisions.exe
-> build.exe
+> loading curiosity.exe .................. [ OK ]
+> loading imagination.exe ................ [ OK ]
+> loading questionable_decisions.exe ..... [ OK ]
+> executing build.exe .................... [ RUNNING ]
 ```
 
 <br>
 
-**🃏 DaRealJoker**
-
+**🃏 DaRealJoker**  
 `[ SYSTEM ONLINE ]`
 
 </div>
@@ -223,6 +165,6 @@ COMPATIBILITY
 
 <div align="center">
 
-<sub>Built with code, caffeine and an unreasonable number of ideas.</sub>
+<sub>Built with code, caffeine, and an unreasonable number of ideas.</sub>
 
 </div>
