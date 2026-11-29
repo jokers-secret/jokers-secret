@@ -1,0 +1,103 @@
+name: Update GitHub Telemetry
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate Telemetry SVGs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p assets
+          node -e '
+          const fs = require("fs");
+          const user = "jokers-secret";
+          const headers = {
+            "User-Agent": "jokers-secret-telemetry",
+            ...(process.env.GH_TOKEN ? { "Authorization": `Bearer ${process.env.GH_TOKEN}` } : {})
+          };
+
+          async function run() {
+            const uRes = await fetch(`https://api.github.com/users/${user}`, { headers });
+            const u = await uRes.json();
+
+            const rRes = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`, { headers });
+            const rJson = await rRes.json();
+            const repos = Array.isArray(rJson) ? rJson : [];
+
+            const totalStars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
+            const totalForks = repos.reduce((acc, r) => acc + (r.forks_count || 0), 0);
+            const publicRepos = u.public_repos ?? repos.length;
+            const followers = u.followers ?? 0;
+
+            const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="175" viewBox="0 0 460 175">
+              <rect width="460" height="175" rx="10" fill="#0d1117" stroke="#1f2937" stroke-width="1"/>
+              <text x="22" y="34" fill="#39ff14" font-family="monospace" font-size="16" font-weight="bold">&gt; ${user} // TELEMETRY</text>
+              <line x1="22" y1="48" x2="438" y2="48" stroke="#21262d" stroke-width="1"/>
+              <text x="22" y="76" fill="#e8eef5" font-family="monospace" font-size="14">Public Repositories : ${publicRepos}</text>
+              <text x="22" y="102" fill="#e8eef5" font-family="monospace" font-size="14">Total Stars        : ${totalStars}</text>
+              <text x="22" y="128" fill="#e8eef5" font-family="monospace" font-size="14">Total Forks        : ${totalForks}</text>
+              <text x="22" y="154" fill="#8b949e" font-family="monospace" font-size="12">Followers: ${followers} | Synced: ${new Date().toISOString().slice(0, 10)}</text>
+            </svg>`;
+
+            const langCounts = {};
+            for (const r of repos) {
+              if (r.language) {
+                langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+              }
+            }
+            const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const maxVal = sortedLangs.length ? sortedLangs[0][1] : 1;
+
+            const langRows = sortedLangs.length
+              ? sortedLangs.map(([lang, count], idx) => {
+                  const y = 74 + idx * 20;
+                  const barW = Math.max(12, Math.round((count / maxVal) * 140));
+                  return `<text x="22" y="${y}" fill="#e8eef5" font-family="monospace" font-size="13">${lang.padEnd(14, " ")}</text>
+                          <rect x="165" y="${y - 10}" width="${barW}" height="12" rx="3" fill="#39ff14"/>
+                          <text x="${173 + barW}" y="${y}" fill="#8b949e" font-family="monospace" font-size="12">${count} repo${count === 1 ? "" : "s"}</text>`;
+                }).join("\n")
+              : `<text x="22" y="80" fill="#8b949e" font-family="monospace" font-size="13">No public language data found</text>`;
+
+            const langsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="175" viewBox="0 0 460 175">
+              <rect width="460" height="175" rx="10" fill="#0d1117" stroke="#1f2937" stroke-width="1"/>
+              <text x="22" y="34" fill="#39ff14" font-family="monospace" font-size="16" font-weight="bold">&gt; TOP LANGUAGES</text>
+              <line x1="22" y1="48" x2="438" y2="48" stroke="#21262d" stroke-width="1"/>
+              ${langRows}
+            </svg>`;
+
+            fs.writeFileSync("assets/github-stats.svg", statsSvg);
+            fs.writeFileSync("assets/github-langs.svg", langsSvg);
+          }
+
+          run().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          '
+          ls -la assets
+
+      - name: Commit and push SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(telemetry): update profile SVGs"
+            git push origin HEAD:main
+          else
+            echo "Keine Änderungen an den SVGs."
+          fi
